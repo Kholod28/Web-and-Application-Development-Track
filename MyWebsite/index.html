@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kholod | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b12;
+            color: white;
+        }
+
+        /* Navigation */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 11, 18, 0.75);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #c8a2ff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c8a2ff;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 10% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #7c3aed;
+            filter: blur(180px);
+            opacity: 0.25;
+            right: -100px;
+            top: 100px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .small-text {
+            color: #c8a2ff;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 8vw, 90px);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #c8a2ff;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: #c8a2ff;
+            color: #0b0b12;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(200, 162, 255, 0.3);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #c8a2ff;
+        }
+
+        /* About */
+
+        .about {
+            background: #10101a;
+        }
+
+        .about-content {
+            max-width: 800px;
+            color: #aaa;
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        /* Skills */
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill {
+            padding: 15px 25px;
+            border: 1px solid #292938;
+            border-radius: 30px;
+            color: #ddd;
+            background: #11111b;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            border-color: #c8a2ff;
+            color: #c8a2ff;
+            transform: translateY(-3px);
+        }
+
+        /* Projects */
+
+        .projects {
+            background: #10101a;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            padding: 30px;
+            border: 1px solid #272735;
+            border-radius: 20px;
+            background: #14141f;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #c8a2ff;
+        }
+
+        .project-card h3 {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* Contact */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #22222d;
+            color: #777;
+        }
+
+        @media (max-width: 700px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding-left: 7%;
+                padding-right: 7%;
+            }
+
+            section {
+                padding: 80px 7%;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+        <div class="logo">KH.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Home -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="small-text">
+                Hello, I'm
+            </div>
+
+            <h1>
+                Kholod <span>Al-Ghamdy</span>
+            </h1>
+
+            <p>
+                Information Technology student passionate about
+                technology, programming, and creating meaningful
+                digital experiences.
+            </p>
+
+            <a href="#projects" class="button">
+                Explore My Work
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">
+            About <span>Me</span>
+        </h2>
+
+        <div class="about-content">
+
+            <p>
+                I'm an Information Technology student interested in
+                software development, artificial intelligence, and
+                modern technology.
+            </p>
+
+            <p>
+                I enjoy learning new technologies and turning ideas
+                into simple and useful digital projects.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills -->
+
+    <section id="skills">
+
+        <h2 class="section-title">
+            My <span>Skills</span>
+        </h2>
+
+        <div class="skills-container">
+
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Python</div>
+            <div class="skill">Java</div>
+            <div class="skill">C++</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">GitHub</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects -->
+
+    <section class="projects" id="projects">
+
+        <h2 class="section-title">
+            My <span>Projects</span>
+        </h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <h3>AI Project</h3>
+                <p>
+                    A machine learning project designed to recognize
+                    different classes using an AI model.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Web Project</h3>
+                <p>
+                    A modern website created using HTML, CSS,
+                    JavaScript and database technologies.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Robot Dog</h3>
+                <p>
+                    A robotics project involving mechanical design,
+                    servo motors and robot movement.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">
+            Let's <span>Connect</span>
+        </h2>
+
+        <p>
+            Feel free to contact me for projects, opportunities,
+            or collaborations.
+        </p>
+
+        <a href="mailto:kholodalghamdi280104@gmail.com" class="button">
+            Contact Me
+        </a>
+
+    </section>
+
+
+    <footer>
+        © 2026 Kholod. All Rights Reserved.
+    </footer>
+
+</body>
+
+</html>
